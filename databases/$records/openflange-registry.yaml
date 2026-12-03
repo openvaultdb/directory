@@ -1,0 +1,14 @@
+format: ovdb-directory/draft-1
+title: OpenFlange registry
+description: >-
+  The public registry of OpenFlange pipes: one record per pipe (publisher,
+  name, licence, distribution, and a version history pinned to commits with
+  manifest integrity hashes) and one record per publisher namespace. Metadata
+  only; the registry never hosts or runs pipe code.
+status: draft
+url: https://openflange.com/ovdb/dbs/registry
+repository: https://github.com/openflange/registry
+commit: 1a0dd2891dea0995407fc9110f22fcc26ac4058f
+manifest: ovdb.yaml
+maintainers:
+  - trakhimenok
