@@ -1,6 +1,6 @@
 {
   "format": "ovdb-directory/draft-1",
-  "checksum": "sha256:0aa909d11a85cb0bdd1fc9349b4b3f00f0a1c26af718c946b50797e83ab94123",
+  "checksum": "sha256:ec774a864065ce8d3f9b5cc0f0acafa3b270a2c9e68f855100bc2918a968a80c",
   "databases": [
     {
       "id": "https://demodb.dev/adventureworks/",
@@ -6772,6 +6772,148 @@
             },
             {
               "name": "last_update",
+              "type": "string",
+              "meanings": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://openflange.com/ovdb/dbs/registry",
+      "recordId": "openflange-registry",
+      "localId": "openflange-registry",
+      "directoryPath": "/ovdb/openflange.com/ovdb/dbs/registry/",
+      "title": "OpenFlange registry",
+      "description": "The public registry of OpenFlange pipes: one record per pipe (publisher, name, licence, distribution, and a version history pinned to commits with manifest integrity hashes) and one record per publisher namespace. Metadata only; the registry never hosts or runs pipe code.",
+      "status": "draft",
+      "url": "https://openflange.com/ovdb/dbs/registry",
+      "deployment": {
+        "url": "https://cloud.openvaultdb.com/ovdb/dbs/openflange-registry",
+        "engine": "ingitdb"
+      },
+      "homepage": "https://openflange.com/",
+      "repository": "https://github.com/openflange/registry",
+      "commit": "1a0dd2891dea0995407fc9110f22fcc26ac4058f",
+      "manifest": "ovdb.yaml",
+      "licence": "CC0-1.0",
+      "model": {
+        "name": "openflange_registry",
+        "path": "model/openflange-registry.modelspec.hcl"
+      },
+      "recordsets": [
+        {
+          "name": "pipes",
+          "modelRecordType": "Pipe",
+          "url": "https://cloud.openvaultdb.com/ovdb/dbs/openflange-registry/collections/pipes",
+          "meanings": [],
+          "fields": [
+            {
+              "name": "spec",
+              "type": "string",
+              "meanings": []
+            },
+            {
+              "name": "publisher",
+              "type": "reference",
+              "references": "publishers",
+              "meanings": []
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "meanings": []
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "meanings": []
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "meanings": []
+            },
+            {
+              "name": "license",
+              "type": "string",
+              "meanings": []
+            },
+            {
+              "name": "keywords",
+              "type": "json",
+              "meanings": []
+            },
+            {
+              "name": "languages",
+              "type": "json",
+              "meanings": []
+            },
+            {
+              "name": "runtimes",
+              "type": "json",
+              "meanings": []
+            },
+            {
+              "name": "mediaTypes",
+              "type": "json",
+              "meanings": []
+            },
+            {
+              "name": "distribution",
+              "type": "component Distribution",
+              "meanings": []
+            },
+            {
+              "name": "deprecated",
+              "type": "json",
+              "meanings": []
+            },
+            {
+              "name": "versions",
+              "type": "json",
+              "meanings": []
+            },
+            {
+              "name": "unpublished",
+              "type": "component Unpublished",
+              "meanings": []
+            }
+          ]
+        },
+        {
+          "name": "publishers",
+          "modelRecordType": "Publisher",
+          "url": "https://cloud.openvaultdb.com/ovdb/dbs/openflange-registry/collections/publishers",
+          "meanings": [],
+          "fields": [
+            {
+              "name": "spec",
+              "type": "string",
+              "meanings": []
+            },
+            {
+              "name": "publisher",
+              "type": "string",
+              "meanings": []
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "meanings": []
+            },
+            {
+              "name": "owners",
+              "type": "json",
+              "meanings": []
+            },
+            {
+              "name": "displayName",
+              "type": "string",
+              "meanings": []
+            },
+            {
+              "name": "url",
               "type": "string",
               "meanings": []
             }

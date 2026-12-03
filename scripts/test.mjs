@@ -1229,7 +1229,9 @@ test('the committed index.json has the documented shape and its own checksum', (
   assert.equal(committed.format, 'ovdb-directory/draft-1');
   assert.equal(committed.checksum, `sha256:${createHash('sha256').update(JSON.stringify(committed.databases)).digest('hex')}`);
   const records = readDirectory(root).databases.map((record) => record.key).sort();
-  assert.deepEqual(committed.databases.map((database) => database.recordId), records);
+  // The index is sorted by `id` (the canonical url), not by record key: the two orders agree only while
+  // every database is on one origin, so the record keys are compared as a set.
+  assert.deepEqual(committed.databases.map((database) => database.recordId).sort(), records);
   assert.deepEqual(committed.databases.map((database) => database.id), readDirectory(root).databases.map((record) => record.data.url).sort());
   const pubsRecord = readDirectory(root).databases.find((record) => record.key === 'pubs');
   assert.ok(pubsRecord, 'the Pubs provider has a committed Directory record');
